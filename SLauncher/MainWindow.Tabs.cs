@@ -29,9 +29,6 @@ namespace SLauncher
       // Initialize Tag with empty list
 defaultTab.Tag = new List<UserControl>();
       
-  // Set transparent background for selected tab
-  defaultTab.Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
-  
    // Add context menu to tab
   AttachTabContextMenu(defaultTab);
    
@@ -56,9 +53,6 @@ private void MainTabView_AddTabButtonClick(Microsoft.UI.Xaml.Controls.TabView se
 
   // Initialize Tag with empty list
   newTab.Tag = new List<UserControl>();
-
-  // Set light gray background for unselected tab
-  newTab.Background = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 238, 238, 238)); // #EEEEEE
 
 // Add context menu to tab
   AttachTabContextMenu(newTab);
@@ -327,9 +321,6 @@ if (_tabColors.ContainsKey(tab))
 }
        _previousTab.Tag = items;
      
-      // Set light gray background for unselected tab
-      _previousTab.Background = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 238, 238, 238)); // #EEEEEE
-  
       // Restore previous tab's color if it had one
 if (_tabColors.ContainsKey(_previousTab))
       {
@@ -342,9 +333,6 @@ if (_tabColors.ContainsKey(_previousTab))
           {
      _previousTab = newTab;
   
-       // Clear selected tab's background to show it's selected
-      newTab.Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
-     
        // Restore newly selected tab's color if it has one (full brightness)
       if (_tabColors.ContainsKey(newTab))
        {
@@ -623,16 +611,6 @@ if (tab.Tag is List<UserControl> tabItems)
   tab.Header = tabData.Name;
 
    // Don't set icon initially - will be set if tab has a color
-
-   // Set initial background (will be updated based on selection)
-if (tabData.IsSelected)
-  {
-      tab.Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
-  }
-    else
-    {
-    tab.Background = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 238, 238, 238)); // #EEEEEE
-      }
 
    // Set tab color - this will set the colored circle icon
   if (!string.IsNullOrEmpty(tabData.Color) && tabData.Color != "#00000000")

@@ -155,11 +155,7 @@
                IsAddTabButtonVisible="True"
                 SelectionChanged="MainTabView_SelectionChanged"
  TabCloseRequested="MainTabView_TabCloseRequested"
-            TabWidthMode="SizeToContent">
-  <muxc:TabView.Background>
-  <SolidColorBrush Color="#EEEEEE" />
-</muxc:TabView.Background>
-                </muxc:TabView>
+            TabWidthMode="SizeToContent" />
 
                     <!--  Buttons  -->
                     <Grid
